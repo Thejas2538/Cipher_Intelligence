@@ -1,0 +1,7 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) session_start();
+unset($_SESSION['admin_id']);
+session_regenerate_id(true);
+header('Location: admin-login.php');
+exit;
+?>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   About | Cipher Intelligence
+  </title>
+  <link href="css/style.css" rel="stylesheet"/>
+  <script defer="" src="js/script.js">
+  </script>
+ </head>
+ <body>
+  <header class="site-header">
+   <a class="brand" href="index.html">
+    <span class="brand-mark">
+     C
+    </span>
+    CIPHER
+    <b>
+     INTELLIGENCE
+    </b>
+   </a>
+   <nav>
+    <a href="index.html">
+     Home
+    </a>
+    <a href="cases.html">
+     Case Files
+    </a>
+    <a href="training-cases.html">
+     Practice Cases
+    </a>
+    <a href="real-cases.html">
+     Real Cases
+    </a>
+    <a href="profile.php">
+     Profile
+    </a>
+    <a href="about.html">
+     About
+    </a>
+    <a class="admin-nav-link" href="admin-feedback.php">
+     Admin Feedback
+    </a>
+       <a href="admin-login.php">Admin Login</a>
+   </nav>
+  </header>
+  <main>
+   <section class="page-intro">
+    <p class="eyebrow">
+     WHO WE ARE
+    </p>
+    <h1>
+     About
+     <span>
+      Cipher Intelligence.
+     </span>
+    </h1>
+    <p>
+     A place for curious minds, careful observation and logical thinking.
+    </p>
+   </section>
+   <section class="about-box">
+    <p class="eyebrow">
+     OUR PURPOSE
+    </p>
+    <h2>
+     Small details can reveal the bigger picture.
+    </h2>
+    <p>
+     Cipher Intelligence is a fictional investigation platform developed as a first-year web development project. Visitors can browse sample mystery cases, examine clues, read statements and submit their own conclusions.
+    </p>
+    <p>
+     The website demonstrates the basic use of HTML for page structure, CSS for design and JavaScript for interactive features.
+    </p>
+   </section>
+   <section class="section contact-layout">
+    <div>
+     <p class="eyebrow">
+      GET IN TOUCH
+     </p>
+     <h2>
+      Send feedback
+     </h2>
+     <p class="muted">
+      Have an idea to improve the platform? Leave a sample message below.
+     </p>
+    </div>
+    <form action="save-feedback.php" class="panel" id="feedbackForm" method="POST">
+     <label for="visitorName">
+      Your name
+     </label>
+     <input id="visitorName" maxlength="100" name="visitorName" placeholder="Enter your name" required="" type="text"/>
+     <label for="visitorEmail">
+      Email address
+     </label>
+     <input id="visitorEmail" maxlength="190" name="visitorEmail" placeholder="name@example.com" required="" type="email"/>
+     <label for="visitorMessage">
+      Message
+     </label>
+     <textarea id="visitorMessage" maxlength="2000" name="visitorMessage" placeholder="Write your feedback..." required="" rows="4"></textarea>
+     <button class="button" type="submit">
+      Send feedback
+     </button>
+     <p aria-live="polite" class="muted" id="feedbackResult">
+     </p>
+    </form>
+   </section>
+  </main>
+  <footer>
+   <span>
+    © 2026 CIPHER INTELLIGENCE
+   </span>
+   <span>
+    ABOUT / CONTACT
+   </span>
+  </footer>
+  <script>
+   const feedbackStatus = new URLSearchParams(window.location.search).get("feedback");
+    const feedbackResult = document.getElementById("feedbackResult");
+
+    if (feedbackStatus === "success") {
+        feedbackResult.textContent = "Thank you! Your feedback has been saved.";
+    } else if (feedbackStatus === "error") {
+        feedbackResult.textContent = "Sorry, your feedback could not be saved. Please try again.";
+    }
+  </script>
+ </body>
+</html>
